@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://pivotek.mx"><img src="assets/pivotek-logo.svg" alt="PIVOTEK" width="200"></a>
+  <a href="https://pivotek.mx/en"><img src="assets/pivotek-logo.svg" alt="PIVOTEK" width="200"></a>
 </p>
 
 <p align="center"><img src="assets/portada-en.svg" alt="Benjamín Esponda García · AI portfolio" width="100%"></p>
@@ -8,7 +8,7 @@
 
 **A lawyer who builds.** Law, business and applied technology: I write the legal analysis in energy, corporate and regulatory work, and I build my own tools to do it better.
 
-Mexico City · hola@pivotek.mx · [pivotek.mx](https://pivotek.mx) · [LinkedIn](https://www.linkedin.com/in/benjamin-esponda-garc%C3%ADa-a743051b2) · [GitHub](https://github.com/BEG-lag) · Spanish (native), English (professional) · [Versión en español](README.es.md) · PDF in [`pdf/`](pdf/)
+Mexico City · hola@pivotek.mx · [pivotek.mx](https://pivotek.mx/en) · [LinkedIn](https://www.linkedin.com/in/benjamin-esponda-garc%C3%ADa-a743051b2) · [GitHub](https://github.com/BEG-lag) · Spanish (native), English (professional) · [Versión en español](README.es.md) · PDF in [`pdf/`](pdf/)
 
 > **I use AI every day.** This portfolio is a sample, not a complete list: some projects are confidential and others haven't been released yet. Client work is anonymized: names, figures and identifying details were removed. Nothing in this repository is legal advice.
 
@@ -41,7 +41,7 @@ Mexico City · hola@pivotek.mx · [pivotek.mx](https://pivotek.mx) · [LinkedIn]
 - **One product live:** Con Criterio, a guide plus 7 plugins and 7 skills for Mexican lawyers, sold in Claude and ChatGPT editions at [concriterio.mx](https://concriterio.mx) since November 5, 2026.
 - **Retrieval over legal text:** [ley-energia-mx](https://github.com/BEG-lag/ley-energia-mx), Mexico's energy regulation article by article, with validity and lineage, which Claude queries over MCP with no API keys (40 of 40 evaluation cases); its first, private version indexed 374 instruments into 11,112 chunks.
 - **Data at scale:** [SupplySense](https://github.com/BEG-lag/SupplySense) matches the open tenders of ComprasMX, CFE, PEMEX and three states against more than 300,000 awards every morning, to show who wins, at what price and for which buyer, with energy, oil and gas as its featured vertical.
-- **Websites, video and marketing:** four sites live ([concriterio.mx](https://concriterio.mx), [pivotek.mx](https://pivotek.mx), [casalegado.mx](https://casalegado.mx) and [carocomunicando.com](https://carocomunicando.com)), a stage-entrance video for a speaker, an automated Reels pipeline, and social media run by AI agents (Grok Bot and Meta's Muse).
+- **Websites, video and marketing:** four sites live ([concriterio.mx](https://concriterio.mx), [pivotek.mx](https://pivotek.mx/en), [casalegado.mx](https://casalegado.mx) and [carocomunicando.com](https://carocomunicando.com)), a stage-entrance video for a speaker, an automated Reels pipeline, and social media run by AI agents (Grok Bot and Meta's Muse).
 - **Open source:** 21 public repositories on [GitHub](https://github.com/BEG-lag), including an agent that applies Official Gazette reforms to the law the same day, 36 federal laws versioned in git, a daily energy-sector radar, and severance, rent and pension calculators with automated tests ([§2](#2-open-source)).
 - **Connected tools:** Stripe, Gmail, Google Calendar and Drive, Vercel, Higgsfield, Apify, Canva and browser automation, all driven from Claude Code.
 - **Automation with judgment:** every workflow keeps a person in the loop where signatures, money or legal judgment are involved.
@@ -250,7 +250,7 @@ For confidentiality, I don't detail each matter or its clients.
 
 **Problem.** Launching and selling a product without an agency: site, payments, content and ads, built in-house.
 
-- **Websites:** [concriterio.mx](https://concriterio.mx) (sales and automated delivery for Con Criterio), [pivotek.mx](https://pivotek.mx) (this portfolio), [casalegado.mx](https://casalegado.mx) (my biographical documentary brand) and [carocomunicando.com](https://carocomunicando.com) (a public speaking coach).
+- **Websites:** [concriterio.mx](https://concriterio.mx) (sales and automated delivery for Con Criterio), [pivotek.mx](https://pivotek.mx/en) (this portfolio), [casalegado.mx](https://casalegado.mx) (my biographical documentary brand) and [carocomunicando.com](https://carocomunicando.com) (a public speaking coach).
 - **Video:** a stage-entrance intro for the speaking coach, with motion graphics in Remotion and an AI voice, plus videos of her events.
 - **Automated Reels:** from a raw video to a finished Reel, with local transcription in Whisper, supporting visuals and editing in Python.
 - **Social media run by agents:** for Con Criterio, Claude Code produces the content and two agents publish it: Grok Bot on TikTok and Meta's Muse on Instagram and Facebook.
