@@ -42,7 +42,7 @@ Mexico City · hola@pivotek.mx · [pivotek.mx](https://pivotek.mx/en) · [Linked
 - **Retrieval over legal text:** [ley-energia-mx](https://github.com/BEG-lag/ley-energia-mx), Mexico's energy regulation article by article, with validity and lineage, which Claude queries over MCP with no API keys (40 of 40 evaluation cases); its first, private version indexed 374 instruments into 11,112 chunks.
 - **Data at scale:** [SupplySense](https://github.com/BEG-lag/SupplySense) matches the open tenders of ComprasMX, CFE, PEMEX and three states against more than 300,000 awards every morning, to show who wins, at what price and for which buyer, with energy, oil and gas as its featured vertical.
 - **Websites, video and marketing:** four sites live ([concriterio.mx](https://concriterio.mx), [pivotek.mx](https://pivotek.mx/en), [casalegado.mx](https://casalegado.mx) and [carocomunicando.com](https://carocomunicando.com)), a stage-entrance video for a speaker, an automated Reels pipeline, and social media run by AI agents (Grok Bot and Meta's Muse).
-- **Open source:** 29 public repositories on [GitHub](https://github.com/BEG-lag), including an agent that applies Official Gazette reforms to the law the same day, 36 federal laws versioned in git, a daily energy-sector radar, and severance, rent and pension calculators with automated tests ([§2](#2-open-source)).
+- **Open source:** 34 of my repositories on [GitHub](https://github.com/BEG-lag), 30 public and 4 private, including an agent that applies Official Gazette reforms to the law the same day, 36 federal laws versioned in git, a daily energy-sector radar, and severance, rent and pension calculators with automated tests ([§2](#2-open-source)).
 - **Connected tools:** Stripe, Gmail, Google Calendar and Drive, Vercel, Higgsfield, Apify, Canva and browser automation, all driven from Claude Code.
 - **Automation with judgment:** every workflow keeps a person in the loop where signatures, money or legal judgment are involved.
 
@@ -54,7 +54,7 @@ Mexico City · hola@pivotek.mx · [pivotek.mx](https://pivotek.mx/en) · [Linked
 
 **Problem.** Much of day-to-day legal and administrative work depends on knowing what the law says today and on calculations nobody checks; these tools solve that with the code in the open.
 
-29 public repositories at [github.com/BEG-lag](https://github.com/BEG-lag), built with Claude Code. Here are 24, arranged in the same four groups as my GitHub profile; twenty-three are checked on GitHub Actions with every change (tests, types or data) and nineteen have a live site. Figures taken from each repository (its README and its test runs on GitHub Actions) on November 17, 2026; those for ley-energia-mx and SupplySense, on November 25, 2026; those for verifica-citas, plazos-mx, boletin-alertas, normas-mx, gaceta-cdmx and actualiza-mx, on December 14, 2026. More on [my GitHub profile](https://github.com/BEG-lag).
+Here are 34 of my repositories at [github.com/BEG-lag](https://github.com/BEG-lag), built with Claude Code: 30 public, open for anyone to read the code, and 4 private, described but not linked. Twenty-four are checked on GitHub Actions with every change (tests, types or data) and twenty-two have a live site. Figures taken from each repository (its README and its test runs on GitHub Actions) on November 17, 2026; those for ley-energia-mx and SupplySense, on November 25, 2026; those for the repositories added in December, on December 14, 2026. More on [my GitHub profile](https://github.com/BEG-lag).
 
 ### 2.1 Law, compiled
 
@@ -80,6 +80,7 @@ Public records turned into living datasets, APIs and visual stories.
 - **[dof-diario](https://github.com/BEG-lag/dof-diario)** · Python. An archive of the Official Gazette's table of contents since January 2025: 484 days and 43,994 notices. It updates itself twice a day with GitHub Actions and has a search page with filters. Data in the public domain (CC0). [Live site](https://beg-lag.github.io/dof-diario/).
 - **[normas-mx](https://github.com/BEG-lag/normas-mx)** · Python · 105 tests. An open catalog of Mexican Official Standards (NOM) with their history in the DOF (draft, response to comments, publication, entry into force, amendment and cancellation), rebuilt daily: 942 standards from 36 agencies, 764 in force and 183 in energy. Open public consultations with their last day for comments, status on any date and alert feeds by sector. Unofficial, not legal advice. [Live site](https://beg-lag.github.io/normas-mx/).
 - **[gaceta-cdmx](https://github.com/BEG-lag/gaceta-cdmx)** · Python · 47 tests. An archive of the Mexico City Official Gazette index since 2025: 9,637 documents from 307 issuing bodies. It updates itself twice a day with GitHub Actions, has search and opens each document at its page of the official PDF. Unofficial, not legal advice. [Live site](https://beg-lag.github.io/gaceta-cdmx/).
+- **[modelos-al-dia](https://github.com/BEG-lag/modelos-al-dia)** · Python · 28 tests. ChatGPT, Claude, Gemini and Grok compared and up to date: models, API prices, capabilities, app plans, coding agents and each company's official news; every figure links to its source and anything unconfirmed carries its label. CC0 data. [Live site](https://beg-lag.github.io/modelos-al-dia/).
 
 ### 2.3 Everyday tools
 
@@ -99,6 +100,20 @@ How I work, packaged for anyone.
 
 - **[segundo-cerebro](https://github.com/BEG-lag/segundo-cerebro)**. An installable Obsidian vault template with the rules that make Claude Code read it before working and update it afterwards, weekly review included. It is the public version, without my data, of the system in [§11](#11-my-tools).
 - **[tema-clawds](https://github.com/BEG-lag/tema-clawds)**. A light theme for the Claude Code app with 64 Clawds, Claude Code's mascot, playing in 20 SVG scenes.
+- **[tema-clawds-matrix](https://github.com/BEG-lag/tema-clawds-matrix)**. A variant of the theme above: over a thousand tiny Clawds fall in columns, like code on a screen, in Clawd's orange in light and dark mode.
+- **[beca-claude-code](https://github.com/BEG-lag/beca-claude-code)** · Swift. BeCa, an animated cat in a floating macOS window that changes pose with Claude Code's lifecycle hooks: it types while Claude works and asks for attention when Claude needs a decision. A local app.
+
+### 2.5 Sites, profile and private versions
+
+This portfolio, my GitHub profile with its community files, and the four private repositories, described but not linked.
+
+- **[portafolio-ia](https://github.com/BEG-lag/portafolio-ia)** · HTML. This portfolio: the [pivotek.mx](https://pivotek.mx/en) site in Spanish and English, this README and its PDF. Every change to `main` deploys itself on Vercel.
+- **[BEG-lag](https://github.com/BEG-lag/BEG-lag)** · Python. My GitHub profile, with a card of the day's Official Gazette that a GitHub Action updates Monday to Saturday.
+- **[.github](https://github.com/BEG-lag/.github)**. Community files my repositories inherit: contributing guide, code of conduct, security policy, support and issue and pull request templates.
+- **carocomunicando** (private) · HTML. The [carocomunicando.com](https://carocomunicando.com) site for a public speaking coach: HTML, CSS and JS with no build, an animated cover, a privacy notice and a cookie banner.
+- **pivotek-energia-web** (private) · JavaScript. PIVOTEK's previous site in Next.js. Since November 2026 it only keeps the 301 redirects to pivotek.mx; the app's code was deleted on November 24.
+- **SupplySense-legacy** (private) · JavaScript. SupplySense's first version (April 2026), described in §6: a dashboard with an API and PostgreSQL over more than 560,000 CompraNet contracts.
+- **ley-energia-mx-legacy** (private) · Python. The first version of the energy-law search engine (April 2026), described in §5: 374 documents and 11,112 chunks with embeddings in PostgreSQL.
 
 <p align="center"><img src="assets/ornamento.svg" width="220" alt=""></p>
 

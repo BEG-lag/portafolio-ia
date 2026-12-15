@@ -42,7 +42,7 @@ Ciudad de México · hola@pivotek.mx · [pivotek.mx](https://pivotek.mx) · [Lin
 - **Búsqueda sobre texto legal:** [ley-energia-mx](https://github.com/BEG-lag/ley-energia-mx), la regulación energética de México artículo por artículo, con vigencia y linaje, que Claude consulta por MCP sin llaves de API (40 de 40 casos de evaluación); su primera versión, privada, indexó 374 instrumentos en 11,112 fragmentos.
 - **Datos a escala:** [SupplySense](https://github.com/BEG-lag/SupplySense) cruza cada mañana las licitaciones abiertas de ComprasMX, CFE, PEMEX y tres estados con más de 300,000 adjudicaciones, para mostrar quién gana, a qué precio y para qué comprador, con energía, petróleo y gas como vertical destacada.
 - **Sitios, video y marketing:** cuatro sitios en vivo ([concriterio.mx](https://concriterio.mx), [pivotek.mx](https://pivotek.mx), [casalegado.mx](https://casalegado.mx) y [carocomunicando.com](https://carocomunicando.com)), un video de entrada a escenario para una conferencista, un pipeline automático de Reels y redes sociales operadas por agentes de IA (Grok Bot y Muse de Meta).
-- **Código abierto:** 29 repositorios públicos en [GitHub](https://github.com/BEG-lag), entre ellos un agente que aplica al día las reformas del DOF a la ley, 36 leyes federales versionadas en git, un radar diario del sector energético y calculadoras de finiquito, renta y pensión con pruebas automáticas ([§2](#2-código-abierto)).
+- **Código abierto:** 34 de mis repositorios en [GitHub](https://github.com/BEG-lag), 30 públicos y 4 privados, entre ellos un agente que aplica al día las reformas del DOF a la ley, 36 leyes federales versionadas en git, un radar diario del sector energético y calculadoras de finiquito, renta y pensión con pruebas automáticas ([§2](#2-código-abierto)).
 - **Herramientas conectadas:** Stripe, Gmail, Google Calendar y Drive, Vercel, Higgsfield, Apify, Canva y automatización del navegador, todo desde Claude Code.
 - **Automatización con criterio:** todo flujo deja a una persona en el circuito cuando hay firmas, dinero o juicio legal de por medio.
 
@@ -54,7 +54,7 @@ Ciudad de México · hola@pivotek.mx · [pivotek.mx](https://pivotek.mx) · [Lin
 
 **Problema.** Buena parte del trabajo legal y administrativo diario depende de saber qué dice hoy la ley y de cálculos que nadie verifica; estas herramientas lo resuelven con el código a la vista.
 
-29 repositorios públicos en [github.com/BEG-lag](https://github.com/BEG-lag), hechos con Claude Code. Aquí van 24, ordenados en los mismos cuatro bloques de mi perfil de GitHub; veintitrés se verifican en GitHub Actions con cada cambio (pruebas, tipos o datos) y diecinueve tienen sitio en vivo. Cifras tomadas de cada repositorio (su README y sus pruebas en GitHub Actions) el 17 de noviembre de 2026; las de ley-energia-mx y SupplySense, el 25 de noviembre de 2026; las de verifica-citas, plazos-mx, boletin-alertas, normas-mx, gaceta-cdmx y actualiza-mx, el 14 de diciembre de 2026. Más en [mi perfil de GitHub](https://github.com/BEG-lag).
+Aquí van 34 de mis repositorios en [github.com/BEG-lag](https://github.com/BEG-lag), hechos con Claude Code: 30 públicos, abiertos para que cualquiera revise el código, y 4 privados, de los que sólo digo qué son. Veinticuatro se verifican en GitHub Actions con cada cambio (pruebas, tipos o datos) y veintidós tienen sitio en vivo. Cifras tomadas de cada repositorio (su README y sus pruebas en GitHub Actions) el 17 de noviembre de 2026; las de ley-energia-mx y SupplySense, el 25 de noviembre de 2026; las de los repositorios agregados en diciembre, el 14 de diciembre de 2026. Más en [mi perfil de GitHub](https://github.com/BEG-lag).
 
 ### 2.1 Derecho, compilado
 
@@ -80,6 +80,7 @@ Registros públicos convertidos en datos vivos, APIs e historias visuales.
 - **[dof-diario](https://github.com/BEG-lag/dof-diario)** · Python. Archivo del sumario del DOF desde enero de 2025: 484 días y 43,994 notas. Se actualiza solo dos veces al día con GitHub Actions y tiene un buscador con filtros. Datos en dominio público (CC0). [Sitio en vivo](https://beg-lag.github.io/dof-diario/).
 - **[normas-mx](https://github.com/BEG-lag/normas-mx)** · Python · 105 pruebas. Catálogo abierto de las Normas Oficiales Mexicanas con su historial en el DOF (proyecto, respuesta a comentarios, publicación, entrada en vigor, modificación y cancelación), reconstruido cada día: 942 normas de 36 dependencias, 764 vigentes y 183 del sector energía. Consultas públicas abiertas con su último día para comentarios, vigencia en cualquier fecha y feeds de alertas por sector. No es oficial ni asesoría legal. [Sitio en vivo](https://beg-lag.github.io/normas-mx/).
 - **[gaceta-cdmx](https://github.com/BEG-lag/gaceta-cdmx)** · Python · 47 pruebas. Archivo del sumario de la Gaceta Oficial de la Ciudad de México desde 2025: 9,637 documentos de 307 emisores. Se actualiza solo dos veces al día con GitHub Actions, tiene buscador y abre cada documento en su página del PDF oficial. No es oficial ni asesoría legal. [Sitio en vivo](https://beg-lag.github.io/gaceta-cdmx/).
+- **[modelos-al-dia](https://github.com/BEG-lag/modelos-al-dia)** · Python · 28 pruebas. ChatGPT, Claude, Gemini y Grok comparados y al día: modelos, precios de API, capacidades, planes de las apps, agentes de código y las novedades oficiales de cada empresa; cada dato liga a su fuente y lo no confirmado lleva su etiqueta. Datos CC0. [Sitio en vivo](https://beg-lag.github.io/modelos-al-dia/).
 
 ### 2.3 Para el día a día
 
@@ -99,6 +100,20 @@ Cómo trabajo, empaquetado para cualquiera.
 
 - **[segundo-cerebro](https://github.com/BEG-lag/segundo-cerebro)**. Plantilla instalable de bóveda de Obsidian con las reglas para que Claude Code la lea antes de trabajar y la actualice después, con revisión semanal incluida. Es la versión pública, sin mis datos, del sistema de la [§11](#11-mis-herramientas).
 - **[tema-clawds](https://github.com/BEG-lag/tema-clawds)**. Tema claro para la app de Claude Code con 64 Clawds, la mascota de Claude Code, jugando en 20 escenas SVG.
+- **[tema-clawds-matrix](https://github.com/BEG-lag/tema-clawds-matrix)**. Variante del tema anterior: más de mil Clawds diminutos caen en columnas, como código en pantalla, con el naranja de Clawd en modo claro y oscuro.
+- **[beca-claude-code](https://github.com/BEG-lag/beca-claude-code)** · Swift. BeCa, un gato animado en una ventana flotante de macOS que cambia de pose con los hooks de ciclo de vida de Claude Code: teclea cuando Claude trabaja y pide atención cuando Claude necesita una decisión. App local.
+
+### 2.5 Sitios, perfil y versiones privadas
+
+Este portafolio, mi perfil de GitHub con sus archivos de comunidad y los cuatro repositorios privados, de los que sólo digo qué son.
+
+- **[portafolio-ia](https://github.com/BEG-lag/portafolio-ia)** · HTML. Este portafolio: el sitio [pivotek.mx](https://pivotek.mx) en español e inglés, este README y su PDF. Cada cambio a `main` se publica solo en Vercel.
+- **[BEG-lag](https://github.com/BEG-lag/BEG-lag)** · Python. Mi perfil de GitHub, con una tarjeta del DOF del día que una GitHub Action actualiza de lunes a sábado.
+- **[.github](https://github.com/BEG-lag/.github)**. Archivos de comunidad que heredan mis repositorios: cómo contribuir, código de conducta, política de seguridad, soporte y plantillas de issues y pull requests.
+- **carocomunicando** (privado) · HTML. El sitio de [carocomunicando.com](https://carocomunicando.com), de una coach de oratoria: HTML, CSS y JS sin build, portada animada, aviso de privacidad y banner de cookies.
+- **pivotek-energia-web** (privado) · JavaScript. El sitio anterior de PIVOTEK en Next.js. Desde noviembre de 2026 sólo guarda las redirecciones 301 hacia pivotek.mx; el código de la app se borró el 24 de noviembre.
+- **SupplySense-legacy** (privado) · JavaScript. La primera versión de SupplySense (abril de 2026) que describe la §6: un tablero con API y PostgreSQL sobre más de 560,000 contratos de CompraNet.
+- **ley-energia-mx-legacy** (privado) · Python. La primera versión del buscador de derecho energético (abril de 2026) que describe la §5: 374 documentos y 11,112 fragmentos con embeddings en PostgreSQL.
 
 <p align="center"><img src="assets/ornamento.svg" width="220" alt=""></p>
 

@@ -319,168 +319,174 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">02 · Open source</p>
-      <h2 data-reveal>29 public repositories: <em>the code, in plain sight.</em></h2>
-      <p class="lead" data-reveal>Built with Claude Code and open for anyone to read the code. Here are 24, in the same four groups as my GitHub profile: twenty-three are checked on GitHub Actions with every change and nineteen have a live site. <a href="https://github.com/BEG-lag" rel="me noopener">More on my GitHub profile</a>.</p>
+      <h2 data-reveal>34 repositories: <em>the code, in plain sight.</em></h2>
+      <p class="lead" data-reveal>Built with Claude Code. Here are 34: 30 public, open for anyone to read the code, and 4 private, described but not linked. Twenty-four are checked on GitHub Actions with every change and twenty-two have a live site. <a href="https://github.com/BEG-lag" rel="me noopener">More on my GitHub profile</a>.</p>
       <p class="lead problema" data-reveal><strong>Problem.</strong> Much of day-to-day legal and administrative work depends on knowing what the law says today and on calculations nobody checks; these tools solve that with the code in the open.</p>
     </div>
     <div class="oss__term" aria-hidden="true">
       <p class="oss__line"><span class="oss__ps">$</span> <span class="oss__type">gh repo list BEG-lag</span><i class="oss__caret"></i></p>
-      <p class="oss__out">29 repositories · 24 here · 23 with CI · 19 live sites</p>
+      <p class="oss__out">34 here · 30 public · 4 private · 24 with CI · 22 live sites</p>
     </div>
     <div class="oss__group">
       <div class="oss__gh"><p class="oss__gk">01</p><h3 class="oss__gt">Law, compiled <span class="oss__gn">8</span></h3><p class="oss__gd">Open-source tools that read, apply and audit Mexican law.</p></div>
-      <ul class="oss__grid oss__grid--3" aria-label="Repositories: Law, compiled">
+      <ul class="oss__grid oss__grid--c" aria-label="Repositories: Law, compiled">
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="84">84</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/reforma-al-dia" rel="noopener"><span class="repo__owner">BEG-lag/</span>reforma-al-dia</a></h4>
-          <p class="repo__d">The day the Gazette publishes a reform, an AI agent applies it to leyes-mx and opens a pull request for a person to review. Tested on 34 real decrees: 90.7% of articles identical to the official text, 95.8% apart from formatting.</p>
+          <p class="repo__d">The day the Gazette publishes a reform, an AI agent applies it to leyes-mx and opens a PR for human review: 90.7% of articles match the official text.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/reforma-al-dia" rel="noopener">Code</a><a href="https://beg-lag.github.io/reforma-al-dia/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b>CI</b></span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/leyes-mx" rel="noopener"><span class="repo__owner">BEG-lag/</span>leyes-mx</a></h4>
-          <p class="repo__d">36 federal laws as Markdown with 375 historical versions: every reform is a commit, so each law has a history, blame and diff. 13,370 articles with validated numbering.</p>
+          <p class="repo__d">36 federal laws in Markdown with 375 historical versions: every reform is a commit, with history, blame and diff.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/leyes-mx" rel="noopener">Code</a><a href="https://beg-lag.github.io/leyes-mx/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="117">117</b> tests</span></p>
           <p class="status status--sm" data-st="pub">Published product</p><h4><a href="https://github.com/BEG-lag/mcp-leyes" rel="noopener"><span class="repo__owner">BEG-lag/</span>mcp-leyes</a></h4>
-          <p class="repo__d">An MCP server with federal law at any date: the exact text of each article, its reform history, word-level diffs and search, built on the leyes-mx history. Unofficial; not legal advice.</p>
+          <p class="repo__d">An MCP server with federal law at any date: exact text, reform history and word-level diffs. Unofficial; not legal advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/mcp-leyes" rel="noopener">Code</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="87">87</b> tests</span></p>
           <p class="status status--sm" data-st="pub">Published product</p><h4><a href="https://github.com/BEG-lag/mcp-dof" rel="noopener"><span class="repo__owner">BEG-lag/</span>mcp-dof</a></h4>
-          <p class="repo__d">An MCP server that lets Claude read Mexico's Official Gazette: any day's edition, the full text of every notice, title search, and FIX, UDIS and TIIE, from the official SIDOF API. Version 1.0.0, also as a Docker image.</p>
+          <p class="repo__d">An MCP server that lets Claude read the Official Gazette: any day's edition, full text, search, FIX, UDIS and TIIE. Version 1.0.0.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/mcp-dof" rel="noopener">Code</a></p>
         </li>
         <li class="repo repo--feat">
           <p class="repo__meta"><span class="repo__star">My sector</span><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="41">41</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/ley-energia-mx" rel="noopener"><span class="repo__owner">BEG-lag/</span>ley-energia-mx</a></h4>
-          <p class="repo__d">Mexico's energy regulation article by article, with validity, lineage and official links: 35 documents across laws, regulations, CNE DACG and repealed rules. Claude queries it over MCP, no API keys. Not legal advice.</p>
+          <p class="repo__d">Energy regulation article by article, with validity, lineage and official links: 35 documents Claude queries over MCP. Not legal advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/ley-energia-mx" rel="noopener">Code</a><a href="https://beg-lag.github.io/ley-energia-mx/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="34">34</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/verifica-citas" rel="noopener"><span class="repo__owner">BEG-lag/</span>verifica-citas</a></h4>
-          <p class="repo__d">A linter for legal citations: it checks every federal-law citation in a brief against the leyes-mx history on the date you pick and flags the repealed, amended or nonexistent ones. Runs in your browser without uploading the text. It found 23 broken cross-references in 8 federal laws in force. Unofficial, not legal advice.</p>
+          <p class="repo__d">Checks every federal-law citation in a brief on the date you pick and flags repealed, amended or nonexistent ones. In your browser. Not legal advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/verifica-citas" rel="noopener">Code</a><a href="https://beg-lag.github.io/verifica-citas/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--paper)">TypeScript</span><span class="repo__ci"><i></i><b data-n="83">83</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/plazos-mx" rel="noopener"><span class="repo__owner">BEG-lag/</span>plazos-mx</a></h4>
-          <p class="repo__d">When is your deadline? Terms before Mexico's federal courts, Supreme Court, Federal Administrative Court, tax authority and IMPI with their official non-working days: every skipped day carries its legal basis and where it was published, and the app shows the stricter reading when it brings the deadline forward. A calculation tool, not legal advice.</p>
+          <p class="repo__d">When is your deadline? Federal courts, Supreme Court, TFJA, SAT and IMPI with their official non-working days, each skipped day with its basis. Not legal advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/plazos-mx" rel="noopener">Code</a><a href="https://beg-lag.github.io/plazos-mx/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a><a href="https://concriterio.mx" rel="noopener">Con Criterio</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="87">87</b> tests</span></p>
           <p class="status status--sm" data-st="pub">Published product</p><h4><a href="https://github.com/BEG-lag/boletin-alertas" rel="noopener"><span class="repo__owner">BEG-lag/</span>boletin-alertas</a></h4>
-          <p class="repo__d">Alerts you when one of your own case numbers shows up in the Supreme Court's official Plenary lists, and when Mexico City's Boletín Judicial is out. Each user runs it on their own computer or private repository: no central server and no third-party data. It does not replace reading the bulletin and is not legal advice.</p>
+          <p class="repo__d">Alerts you when your case numbers appear in the Supreme Court's lists or Mexico City's Boletín Judicial is out. No central server, no third-party data. Not legal advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/boletin-alertas" rel="noopener">Code</a></p>
         </li>
       </ul>
     </div>
     <div class="oss__group">
-      <div class="oss__gh"><p class="oss__gk">02</p><h3 class="oss__gt">Open data <span class="oss__gn">7</span></h3><p class="oss__gd">Public records turned into living datasets, APIs and visual stories.</p></div>
-      <ul class="oss__grid oss__grid--3" aria-label="Repositories: Open data">
+      <div class="oss__gh"><p class="oss__gk">02</p><h3 class="oss__gt">Open data <span class="oss__gn">8</span></h3><p class="oss__gd">Public records turned into living datasets, APIs and visual stories.</p></div>
+      <ul class="oss__grid oss__grid--c" aria-label="Repositories: Open data">
         <li class="repo repo--feat">
           <p class="repo__meta"><span class="repo__star">My sector</span><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="53">53</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/radar-energia" rel="noopener"><span class="repo__owner">BEG-lag/</span>radar-energia</a></h4>
-          <p class="repo__d">A daily radar of Mexico's energy sector: the Gazette by subsector, CNE, SENER, ASEA and CENACE, plus the FIX rate and power and fuel prices, each with its official source. With a feed per subsector.</p>
+          <p class="repo__d">A daily energy radar: the Gazette by subsector, CNE, SENER, ASEA and CENACE, the FIX rate and power and fuel prices, each with its source.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/radar-energia" rel="noopener">Code</a><a href="https://beg-lag.github.io/radar-energia/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo repo--feat">
           <p class="repo__meta"><span class="repo__star">My sector</span><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="81">81</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/SupplySense" rel="noopener"><span class="repo__owner">BEG-lag/</span>SupplySense</a></h4>
-          <p class="repo__d">Open tenders from ComprasMX, CFE, PEMEX and three states, next to what was already paid: more than 300,000 awards with winner, price and buyer, each linked to its official source. Updated every morning.</p>
+          <p class="repo__d">Open tenders from ComprasMX, CFE, PEMEX and three states next to more than 300,000 awards with winner and price. Updated every morning.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/SupplySense" rel="noopener">Code</a><a href="https://beg-lag.github.io/SupplySense/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--paper)">TypeScript</span><span class="repo__ci"><i></i><b>CI</b></span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/constitucion-viva" rel="noopener"><span class="repo__owner">BEG-lag/</span>constitucion-viva</a></h4>
-          <p class="repo__d">The 1917 Constitution, alive: 285 decrees and 857 article reforms, a time machine, how the text has grown, word-level changes since 2006 and the citation network of 36 federal laws.</p>
+          <p class="repo__d">The 1917 Constitution, alive: 285 decrees and 857 reforms article by article, a time machine and the citation network of 36 federal laws.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/constitucion-viva" rel="noopener">Code</a><a href="https://beg-lag.github.io/constitucion-viva/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="102">102</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/indicadores-mx" rel="noopener"><span class="repo__owner">BEG-lag/</span>indicadores-mx</a></h4>
-          <p class="repo__d">37,372 official values in 17 series (FIX since 1991, UDIS, TIIE, INPC, minimum wage and UMA), each linked to its Gazette notice, as a static JSON and CSV API. CC0 data.</p>
+          <p class="repo__d">37,372 official values in 17 series (FIX, UDIS, TIIE, INPC, minimum wage and UMA), each linked to its Gazette notice. Static API, CC0 data.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/indicadores-mx" rel="noopener">Code</a><a href="https://beg-lag.github.io/indicadores-mx/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b>CI</b></span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/dof-diario" rel="noopener"><span class="repo__owner">BEG-lag/</span>dof-diario</a></h4>
-          <p class="repo__d">An archive of the Official Gazette's table of contents since January 2025: 484 days and 43,994 notices. It updates itself twice a day and has a search page with filters. CC0 data.</p>
+          <p class="repo__d">An archive of the Gazette's table of contents since 2025: 484 days and 43,994 notices. It updates itself twice a day, with search. CC0 data.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/dof-diario" rel="noopener">Code</a><a href="https://beg-lag.github.io/dof-diario/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="105">105</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/normas-mx" rel="noopener"><span class="repo__owner">BEG-lag/</span>normas-mx</a></h4>
-          <p class="repo__d">An open catalog of 942 Mexican Official Standards (NOM) with their history in the DOF: draft, publication, entry into force, amendment and cancellation. It lists open public consultations with their deadline and has alert feeds by sector. Rebuilt daily. Unofficial, not legal advice.</p>
+          <p class="repo__d">A catalog of 942 Mexican Official Standards with their Gazette history, open public consultations with their deadline and alerts by sector. Not legal advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/normas-mx" rel="noopener">Code</a><a href="https://beg-lag.github.io/normas-mx/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="47">47</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/gaceta-cdmx" rel="noopener"><span class="repo__owner">BEG-lag/</span>gaceta-cdmx</a></h4>
-          <p class="repo__d">An archive of the Mexico City Official Gazette index since 2025: 9,637 documents from 307 issuing bodies. It updates itself twice a day, and its search opens each document at its page of the official PDF. Unofficial, not legal advice.</p>
+          <p class="repo__d">An archive of the Mexico City Official Gazette index since 2025: 9,637 documents, with search, updated twice a day. Not legal advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/gaceta-cdmx" rel="noopener">Code</a><a href="https://beg-lag.github.io/gaceta-cdmx/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
+        </li>
+        <li class="repo">
+          <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span><span class="repo__ci"><i></i><b data-n="28">28</b> tests</span></p>
+          <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/modelos-al-dia" rel="noopener"><span class="repo__owner">BEG-lag/</span>modelos-al-dia</a></h4>
+          <p class="repo__d">ChatGPT, Claude, Gemini and Grok compared and up to date: models, API prices, plans, coding agents and news, each with its source.</p>
+          <p class="repo__links"><a href="https://github.com/BEG-lag/modelos-al-dia" rel="noopener">Code</a><a href="https://beg-lag.github.io/modelos-al-dia/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
       </ul>
     </div>
     <div class="oss__group">
       <div class="oss__gh"><p class="oss__gk">03</p><h3 class="oss__gt">Everyday tools <span class="oss__gn">7</span></h3><p class="oss__gd">Small, private, useful every day.</p></div>
-      <ul class="oss__grid oss__grid--3" aria-label="Repositories: Everyday tools">
+      <ul class="oss__grid oss__grid--c" aria-label="Repositories: Everyday tools">
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--paper)">TypeScript</span><span class="repo__ci"><i></i><b data-n="101">101</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/hoy-circulo" rel="noopener"><span class="repo__owner">BEG-lag/</span>hoy-circulo</a></h4>
-          <p class="repo__d">Hoy No Circula driving restrictions, emissions checks and CAMe contingencies in Mexico City and the State of Mexico, checked every 30 minutes. Installable, works offline, exports to your calendar.</p>
+          <p class="repo__d">Hoy No Circula restrictions, emissions checks and CAMe contingencies in Mexico City and the State of Mexico, checked every 30 minutes. Works offline.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/hoy-circulo" rel="noopener">Code</a><a href="https://beg-lag.github.io/hoy-circulo/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--paper)">TypeScript</span><span class="repo__ci"><i></i><b data-n="91">91</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/aumento-renta" rel="noopener"><span class="repo__owner">BEG-lag/</span>aumento-renta</a></h4>
-          <p class="repo__d">How much can your rent go up? It updates a rent with the INPC or UDIS, step by step with the Gazette notice behind each value, and in Mexico City checks the art. 2448 D cap under both of its readings. A calculation tool, not legal advice.</p>
+          <p class="repo__d">How much can your rent go up? It updates it with the INPC or UDIS, with each value's Gazette notice and the Mexico City cap. Not legal advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/aumento-renta" rel="noopener">Code</a><a href="https://beg-lag.github.io/aumento-renta/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a><a href="https://concriterio.mx" rel="noopener">Con Criterio</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--paper)">TypeScript</span><span class="repo__ci"><i></i><b data-n="92">92</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/pension-imss" rel="noopener"><span class="repo__owner">BEG-lag/</span>pension-imss</a></h4>
-          <p class="repo__d">How much will my pension be? Estimates the IMSS pension under the 1973 and 1997 laws, citing the article behind each step and Supreme Court criteria; where criteria differ, you choose. An informative estimate, not advice.</p>
+          <p class="repo__d">Estimates the IMSS pension under the 1973 and 1997 laws, citing the article behind each step and Supreme Court criteria. An estimate, not advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/pension-imss" rel="noopener">Code</a><a href="https://beg-lag.github.io/pension-imss/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--paper)">TypeScript</span><span class="repo__ci"><i></i><b data-n="123">123</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/finiquito-mx" rel="noopener"><span class="repo__owner">BEG-lag/</span>finiquito-mx</a></h4>
-          <p class="repo__d">Calculates severance (finiquito and liquidación) under the Federal Labor Law, line by line, citing the article behind each item. Library and web app. A calculation tool, not legal advice.</p>
+          <p class="repo__d">Severance (finiquito and liquidación) under the Federal Labor Law, line by line, citing the article behind each item. Not legal advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/finiquito-mx" rel="noopener">Code</a><a href="https://beg-lag.github.io/finiquito-mx/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--paper)">TypeScript</span><span class="repo__ci"><i></i><b data-n="70">70</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/actualiza-mx" rel="noopener"><span class="repo__owner">BEG-lag/</span>actualiza-mx</a></h4>
-          <p class="repo__d">Inflation adjustment and surcharges on late federal taxes (Federal Tax Code arts. 17-A and 21), civil and commercial legal interest, and fines in UMA or minimum wages converted to pesos: exact to the centavo, with the INPC and UMA from the DOF. A calculation tool, not legal or tax advice.</p>
+          <p class="repo__d">Tax inflation adjustment and surcharges (CFF 17-A and 21), legal interest and UMA fines in pesos, exact to the centavo, with Gazette data. Not legal or tax advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/actualiza-mx" rel="noopener">Code</a><a href="https://beg-lag.github.io/actualiza-mx/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--paper)">TypeScript</span><span class="repo__ci"><i></i><b data-n="92">92</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/facturas-cfdi" rel="noopener"><span class="repo__owner">BEG-lag/</span>facturas-cfdi</a></h4>
-          <p class="repo__d">Organizes CFDI e-invoices (XML files or the SAT ZIP) in your browser without uploading anything, and flags possible personal deductions. An organizing tool, not tax advice.</p>
+          <p class="repo__d">Organizes your CFDI e-invoices in your browser without uploading anything, and flags possible personal deductions. Not tax advice.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/facturas-cfdi" rel="noopener">Code</a><a href="https://beg-lag.github.io/facturas-cfdi/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--paper)">TypeScript</span><span class="repo__ci"><i></i><b data-n="143">143</b> tests</span></p>
           <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/mis-laboratorios" rel="noopener"><span class="repo__owner">BEG-lag/</span>mis-laboratorios</a></h4>
-          <p class="repo__d">Organizes and charts your lab results in your browser without uploading anything: you confirm each value and see each marker over time against the lab's range. It does not interpret or diagnose.</p>
+          <p class="repo__d">Organizes and charts your lab results in your browser without uploading anything, against the lab's range. It does not interpret or diagnose.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/mis-laboratorios" rel="noopener">Code</a><a href="https://beg-lag.github.io/mis-laboratorios/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
         </li>
       </ul>
     </div>
     <div class="oss__group">
-      <div class="oss__gh"><p class="oss__gk">04</p><h3 class="oss__gt">For Claude Code <span class="oss__gn">2</span></h3><p class="oss__gd">How I work, packaged for anyone.</p></div>
-      <ul class="oss__grid oss__grid--4" aria-label="Repositories: For Claude Code">
+      <div class="oss__gh"><p class="oss__gk">04</p><h3 class="oss__gt">For Claude Code <span class="oss__gn">4</span></h3><p class="oss__gd">How I work, packaged for anyone.</p></div>
+      <ul class="oss__grid oss__grid--c" aria-label="Repositories: For Claude Code">
         <li class="repo">
           <p class="repo__meta"><span class="repo__lang" style="--c:var(--lime)">Obsidian</span><span class="repo__ci"><i></i><b>CI</b></span></p>
           <p class="status status--sm" data-st="pub">Published product</p><h4><a href="https://github.com/BEG-lag/segundo-cerebro" rel="noopener"><span class="repo__owner">BEG-lag/</span>segundo-cerebro</a></h4>
-          <p class="repo__d">An installable Obsidian vault template with the rules that make Claude Code read it before working and update it afterwards. The public version, without my data.</p>
+          <p class="repo__d">An Obsidian vault template with the rules that make Claude Code read it before working and update it afterwards. Without my data.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/segundo-cerebro" rel="noopener">Code</a></p>
         </li>
         <li class="repo">
@@ -489,10 +495,69 @@
           <p class="repo__d">A light theme for the Claude Code app with 64 Clawds, Claude Code's mascot, playing in 20 SVG scenes.</p>
           <p class="repo__links"><a href="https://github.com/BEG-lag/tema-clawds" rel="noopener">Code</a></p>
         </li>
-        <li class="oss__cta"><a href="https://github.com/BEG-lag" rel="me noopener"><b>29</b><p>public repositories; here are 24, with their code, tests and sites.</p><span>More on my GitHub profile <span aria-hidden="true">→</span></span></a></li>
+        <li class="repo">
+          <p class="repo__meta"><span class="repo__lang" style="--c:var(--amber)">JavaScript</span></p>
+          <p class="status status--sm" data-st="pub">Published product</p><h4><a href="https://github.com/BEG-lag/tema-clawds-matrix" rel="noopener"><span class="repo__owner">BEG-lag/</span>tema-clawds-matrix</a></h4>
+          <p class="repo__d">A variant of the Clawds theme: over a thousand tiny Clawds fall in columns, like code on a screen, in light and dark mode.</p>
+          <p class="repo__links"><a href="https://github.com/BEG-lag/tema-clawds-matrix" rel="noopener">Code</a></p>
+        </li>
+        <li class="repo">
+          <p class="repo__meta"><span class="repo__lang" style="--c:var(--coral)">Swift</span></p>
+          <p class="status status--sm" data-st="pub">Published product</p><h4><a href="https://github.com/BEG-lag/beca-claude-code" rel="noopener"><span class="repo__owner">BEG-lag/</span>beca-claude-code</a></h4>
+          <p class="repo__d">BeCa, an animated cat in a floating macOS window that changes pose with Claude Code's hooks. A local app.</p>
+          <p class="repo__links"><a href="https://github.com/BEG-lag/beca-claude-code" rel="noopener">Code</a></p>
+        </li>
+        <li class="oss__cta"><a href="https://github.com/BEG-lag" rel="me noopener"><b>34</b><p>repositories here: 30 public with their code, tests and sites, and 4 private.</p><span>More on my GitHub profile <span aria-hidden="true">→</span></span></a></li>
       </ul>
     </div>
-    <p class="fine fine--wide" data-reveal>Figures taken from each repository (its README and its test runs on GitHub Actions) on November 17, 2026; those for ley-energia-mx and SupplySense, on November 25, 2026; those for verifica-citas, plazos-mx, boletin-alertas, normas-mx, gaceta-cdmx and actualiza-mx, on December 14, 2026. finiquito-mx, aumento-renta, pension-imss, facturas-cfdi, actualiza-mx and plazos-mx are calculation, estimation and organizing tools: they are not legal, tax or financial advice. verifica-citas, boletin-alertas, normas-mx and gaceta-cdmx are not official sources or legal advice. mis-laboratorios does not interpret or diagnose.</p>
+    <div class="oss__group">
+      <div class="oss__gh"><p class="oss__gk">05</p><h3 class="oss__gt">Sites, profile and private versions <span class="oss__gn">7</span></h3><p class="oss__gd">This portfolio, my GitHub profile with its community files, and the four private repositories, described but not linked.</p></div>
+      <ul class="oss__grid oss__grid--c" aria-label="Repositories: Sites, profile and private versions">
+        <li class="repo">
+          <p class="repo__meta"><span class="repo__lang" style="--c:var(--coral)">HTML</span></p>
+          <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/portafolio-ia" rel="noopener"><span class="repo__owner">BEG-lag/</span>portafolio-ia</a></h4>
+          <p class="repo__d">This portfolio: the pivotek.mx site in Spanish and English, its README and its PDF. Every change to main deploys itself on Vercel.</p>
+          <p class="repo__links"><a href="https://github.com/BEG-lag/portafolio-ia" rel="noopener">Code</a><a href="https://pivotek.mx/en" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
+        </li>
+        <li class="repo">
+          <p class="repo__meta"><span class="repo__lang" style="--c:var(--cyan)">Python</span></p>
+          <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/BEG-lag" rel="noopener"><span class="repo__owner">BEG-lag/</span>BEG-lag</a></h4>
+          <p class="repo__d">My GitHub profile, with a card of the day's Official Gazette that a GitHub Action updates Monday to Saturday.</p>
+          <p class="repo__links"><a href="https://github.com/BEG-lag/BEG-lag" rel="noopener">Code</a></p>
+        </li>
+        <li class="repo">
+          <p class="repo__meta"><span class="repo__lang" style="--c:var(--mut)">Markdown</span></p>
+          <p class="status status--sm" data-st="op">In operation</p><h4><a href="https://github.com/BEG-lag/.github" rel="noopener"><span class="repo__owner">BEG-lag/</span>.github</a></h4>
+          <p class="repo__d">Community files my repositories inherit: contributing guide, code of conduct, security, support and templates.</p>
+          <p class="repo__links"><a href="https://github.com/BEG-lag/.github" rel="noopener">Code</a></p>
+        </li>
+        <li class="repo">
+          <p class="repo__meta"><span class="repo__priv">Private</span><span class="repo__lang" style="--c:var(--coral)">HTML</span></p>
+          <p class="status status--sm" data-st="op">In operation</p><h4><span class="repo__owner">BEG-lag/</span>carocomunicando</h4>
+          <p class="repo__d">The carocomunicando.com site for a public speaking coach: HTML, CSS and JS with no build, an animated cover and a privacy notice.</p>
+          <p class="repo__links"><span class="repo__nolink">Private code</span><a href="https://carocomunicando.com/" rel="noopener"><span class="live" aria-hidden="true"></span>Live site</a></p>
+        </li>
+        <li class="repo">
+          <p class="repo__meta"><span class="repo__priv">Private</span><span class="repo__lang" style="--c:var(--amber)">JavaScript</span></p>
+          <p class="status status--sm" data-st="ret">Retired</p><h4><span class="repo__owner">BEG-lag/</span>pivotek-energia-web</h4>
+          <p class="repo__d">PIVOTEK's previous site in Next.js. Since November 2026 it only keeps the 301 redirects to pivotek.mx.</p>
+          <p class="repo__links"><span class="repo__nolink">Private code</span></p>
+        </li>
+        <li class="repo">
+          <p class="repo__meta"><span class="repo__priv">Private</span><span class="repo__lang" style="--c:var(--amber)">JavaScript</span></p>
+          <p class="status status--sm" data-st="prev">Earlier version</p><h4><span class="repo__owner">BEG-lag/</span>SupplySense-legacy</h4>
+          <p class="repo__d">SupplySense's first version (April 2026): a dashboard with an API and PostgreSQL over more than 560,000 CompraNet contracts.</p>
+          <p class="repo__links"><span class="repo__nolink">Private code</span></p>
+        </li>
+        <li class="repo">
+          <p class="repo__meta"><span class="repo__priv">Private</span><span class="repo__lang" style="--c:var(--cyan)">Python</span></p>
+          <p class="status status--sm" data-st="prev">Earlier version</p><h4><span class="repo__owner">BEG-lag/</span>ley-energia-mx-legacy</h4>
+          <p class="repo__d">The first version of the energy-law search engine (April 2026): 374 documents and 11,112 chunks with embeddings in PostgreSQL.</p>
+          <p class="repo__links"><span class="repo__nolink">Private code</span></p>
+        </li>
+      </ul>
+    </div>
+    <p class="fine fine--wide" data-reveal>Figures taken from each repository (its README and its test runs on GitHub Actions) on November 17, 2026; those for ley-energia-mx and SupplySense, on November 25, 2026; those for the repositories added in December, on December 14, 2026. finiquito-mx, aumento-renta, pension-imss, facturas-cfdi, actualiza-mx and plazos-mx are calculation, estimation and organizing tools: they are not legal, tax or financial advice. verifica-citas, boletin-alertas, normas-mx and gaceta-cdmx are not official sources or legal advice. mis-laboratorios does not interpret or diagnose. Private repositories are described without publishing their code.</p>
   </div>
 </section>
 
