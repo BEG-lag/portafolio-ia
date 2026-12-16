@@ -501,7 +501,16 @@
     if (reduce) { heroStop(); dots.progress = 1; drawDots(); drawHero(2600); return; }
 
     var undo = [];
-    var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 86%', once: true }; };
+    /* Animaciones de una sola vez. No usan `once: true` de ScrollTrigger: ese modo borra el disparador
+       en cuanto se cumple, y si eso pasa mientras ScrollTrigger recalcula todo (al cambiar de escritorio
+       a celular, o al girar una tableta, con la página ya bajada) le mueve la lista que está recorriendo
+       y truena con "Cannot read properties of undefined (reading 'pin')". Aquí la animación se reproduce
+       una vez y el disparador se queda quieto hasta que matchMedia lo limpia. */
+    var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 86%', toggleActions: 'play none none none' }; };
+    var onEnterOnce = function (trigger, start, fn) {
+      var done = false;
+      return ScrollTrigger.create({ trigger: trigger, start: start, onEnter: function () { if (done) return; done = true; fn(); } });
+    };
 
     /* barra de progreso y encabezado */
     gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
@@ -597,7 +606,7 @@
       if (Split && (isH || isLead)) {
         /* la división se arma justo antes de que el texto llegue a la pantalla, no al cargar la página;
            aria: 'none' porque aria-label no se permite en <p> y el texto dividido sigue siendo texto */
-        ScrollTrigger.create({ trigger: el, start: 'top 115%', once: true, onEnter: function () {
+        onEnterOnce(el, 'top 115%', function () {
           ctx.add(function () {
             Split.create(el, { type: 'lines', mask: 'lines', linesClass: 'sl', aria: 'none', autoSplit: true, onSplit: function (self) {
               if (el.dataset.splitDone) { self.revert(); return; }
@@ -608,7 +617,7 @@
               });
             } });
           });
-        } });
+        });
         undo.push(function () { delete el.dataset.splitDone; });
         return;
       }
@@ -620,7 +629,7 @@
     if (canScramble) $$('.eyebrow').forEach(function (el) {
       if (el.classList.contains('hero__eyebrow') || el.children.length) return;
       var txt = el.textContent;
-      ScrollTrigger.create({ trigger: el, start: 'top 96%', once: true, onEnter: function () {
+      onEnterOnce(el, 'top 96%', function () {
         ctx.add(function () {
           el.style.minHeight = el.offsetHeight + 'px';
           el.textContent = '';
@@ -628,7 +637,7 @@
             scrambleText: { text: txt, chars: SCRAMBLE, speed: 0.6 },
             onComplete: function () { el.style.minHeight = ''; } });
         });
-      } });
+      });
       undo.push(function () { el.textContent = txt; el.style.minHeight = ''; });
     });
     $$('[data-stagger]').forEach(function (el) {
@@ -911,7 +920,7 @@
           .to({}, { duration: 0.08 });
       } else {
         vt.duration(3.6);
-        ScrollTrigger.create({ trigger: '.viab__stage', start: 'top 78%', once: true, onEnter: function () { vt.play(); } });
+        onEnterOnce('.viab__stage', 'top 78%', function () { vt.play(); });
         gsap.timeline({ scrollTrigger: once('.viab__gen', 'top 85%') })
           .fromTo(vWords, { opacity: 0.14 }, { opacity: 1, ease: 'power1.out', duration: 0.35, stagger: 0.035 })
           .fromTo(vMark, { backgroundSize: '0% 0.42em' }, { backgroundSize: '100% 0.42em', ease: 'power2.out', duration: 0.6 }, '-=0.15');
