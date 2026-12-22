@@ -26,7 +26,7 @@ cifras:
   - num: "40"
     suf: "/40"
     texto: "test cases, written from the official text, where the search engine finds the right norm or article with both of its engines"
-  - num: "300,000"
+  - num: "600,000"
     suf: "+"
     texto: "public procurement awards, with winner and price, next to every open tender"
   - num: "10,000"
