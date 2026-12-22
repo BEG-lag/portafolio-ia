@@ -976,3 +976,5 @@ body::after{content:"";position:fixed;inset:-120px;z-index:58;pointer-events:non
 .invita .invita__a p{margin:0 0 .9rem;color:#c9ccc4;max-width:30ch}
 @media (max-width:760px){.invita{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.btn-cta,.btn-cta::after{transition:none}}
+
+@media (max-width:350px){.top__nav a,.top__nav .top__idx{padding-inline:.6rem}}
