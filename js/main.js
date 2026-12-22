@@ -69,12 +69,65 @@
     var btn = $('.top__idx'), panel = $('#indice');
     if (!btn || !panel) return;
     var box = $('.idx__box', panel);
-    function abrir() {
+    var campo = $('#idx-q', box), lista = $('.idx__list:not(.idx__res)', box), res = $('.idx__res', box), nada = $('.idx__nada', box);
+    var fino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    /* con teclado abre sin animación; en pantalla táctil el foco va a la lista para no levantar el teclado */
+    function abrir(teclado) {
+      panel.classList.toggle('sin-anim', !!teclado);
       panel.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
       if (lenis) lenis.stop();
-      var f = $('a', box);
+      if (campo) { campo.value = ''; filtrar(); }
+      var f = campo && (fino || teclado) ? campo : $('a', box);
       if (f) f.focus({ preventScroll: true });
+    }
+    /* BUSCADOR DEL ÍNDICE: secciones y repositorios, sin acentos; todo sale de la propia página */
+    var llano = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    var indice = null;
+    function armar() {
+      indice = $$('a', lista).map(function (a) {
+        var n = $('span', a), num = n ? n.textContent : '', t = a.textContent.slice(num.length);
+        return { t: t, num: num, href: a.getAttribute('href'), q: llano(t), mas: '' };
+      });
+      $$('#codigo .repo').forEach(function (r) {
+        var h = $('h4', r).cloneNode(true), o = $('.repo__owner', h);
+        if (o) o.remove();
+        var t = h.textContent.trim();
+        r.id = r.id || 'repo-' + llano(t).replace(/[^a-z0-9]+/g, '-');
+        indice.push({ t: t, num: '</>', href: '#' + r.id, q: llano(t), mas: llano(r.textContent) });
+      });
+    }
+    function filtrar() {
+      if (!indice) armar();
+      var q = llano(campo.value.trim()), en = document.documentElement.lang === 'en';
+      lista.hidden = !!q; res.hidden = !q; nada.hidden = true;
+      res.textContent = '';
+      if (!q) { nada.textContent = ''; return; }
+      var hay = indice.map(function (x) {
+        var i = x.q.indexOf(q);
+        return { x: x, p: i === 0 ? 0 : i > 0 ? 1 : x.mas.indexOf(q) >= 0 ? 2 : 9 };
+      }).filter(function (y) { return y.p < 9; }).sort(function (a, b) { return a.p - b.p; }).slice(0, 9);
+      hay.forEach(function (y) {
+        var li = document.createElement('li'), a = document.createElement('a'), n = document.createElement('span');
+        a.href = y.x.href; n.textContent = y.x.num; a.appendChild(n); a.appendChild(document.createTextNode(y.x.t));
+        li.appendChild(a); res.appendChild(li);
+      });
+      if (!hay.length) { nada.hidden = false; nada.textContent = en ? 'Nothing with that name.' : 'No hay nada con ese nombre.'; }
+    }
+    if (campo) {
+      if (!/Mac|iP(hone|ad)/.test(navigator.platform || '')) $('kbd', box).textContent = 'Ctrl K';
+      campo.addEventListener('input', filtrar);
+      box.addEventListener('keydown', function (e) {
+        var f = $$('.idx__list a', box).filter(function (a) { return a.offsetParent; }), i = f.indexOf(document.activeElement);
+        if (e.key === 'Enter' && document.activeElement === campo) { e.preventDefault(); if (campo.value.trim() && f[0]) f[0].click(); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); if (f[i + 1]) f[i + 1].focus(); }
+        else if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (f[i - 1] || campo).focus(); }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || (e.key || '').toLowerCase() !== 'k') return;
+        e.preventDefault();
+        if (panel.hidden) abrir(true); else cerrar(true);
+      });
     }
     function cerrar(volver) {
       if (panel.hidden) return;
@@ -83,7 +136,7 @@
       if (lenis) lenis.start();
       if (volver) btn.focus({ preventScroll: true });
     }
-    btn.addEventListener('click', function () { if (panel.hidden) abrir(); else cerrar(true); });
+    btn.addEventListener('click', function (e) { if (panel.hidden) abrir(e.detail === 0); else cerrar(true); });
     $('.idx__close', box).addEventListener('click', function () { cerrar(true); });
     panel.addEventListener('click', function (e) {
       if (e.target === panel) { cerrar(true); return; }
@@ -93,7 +146,7 @@
       if (panel.hidden) return;
       if (e.key === 'Escape') { e.preventDefault(); cerrar(true); return; }
       if (e.key !== 'Tab') return;
-      var f = $$('a, button', box), primero = f[0], ultimo = f[f.length - 1];
+      var f = $$('a, button, input', box).filter(function (x) { return x.offsetParent; }), primero = f[0], ultimo = f[f.length - 1];
       if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
       else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
     });
@@ -484,7 +537,9 @@
       var target = document.getElementById(a.getAttribute('href').slice(1));
       if (!target) return;
       ev.preventDefault();
-      lenis.scrollTo(target, { offset: 0, duration: 1.4 });
+      /* un repositorio se deja a media pantalla; una sección, arriba */
+      var repo = target.classList.contains('repo');
+      lenis.scrollTo(target, { offset: repo ? -(window.innerHeight - target.offsetHeight) / 2 : 0, duration: 1.4 });
       history.replaceState(null, '', a.getAttribute('href'));
     });
   }
@@ -581,16 +636,18 @@
     /* 2c. PIVOTEK (va después de ESTE SOY YO; los pines se crean en el orden de la página): la P aparece, la flecha hace el giro y el nombre se parte en pivot + tek */
     if ($('.pvk')) {
       if (desk) {
-        gsap.timeline({ scrollTrigger: { trigger: '.pvk', start: 'top top', end: '+=170%', scrub: 0.6, pin: '.pvk__pin', anticipatePin: 1 } })
-          .fromTo('.pvk__p', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', duration: 0.3 }, 0)
-          .fromTo('.pvk__arrow', { x: 240, rotation: 180, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, ease: 'power2.inOut', duration: 0.38 }, 0.18)
-          .fromTo('.pvk__pivo', { xPercent: -35, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'power2.out', duration: 0.2 }, 0.46)
-          .fromTo('.pvk__ek', { xPercent: 70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'power2.out', duration: 0.2 }, 0.46)
-          .fromTo('.pvk__t', { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, ease: 'power2.out', duration: 0.2 }, 0.52)
-          .from('.pvk__def--pivot', { y: 40, opacity: 0, ease: 'power2.out', duration: 0.16 }, 0.68)
-          .from('.pvk__def--tek', { y: 40, opacity: 0, ease: 'power2.out', duration: 0.16 }, 0.76)
-          .from('.pvk__why', { y: 34, opacity: 0, ease: 'power2.out', duration: 0.14 }, 0.84)
-          .from('.pvk__logo', { y: 30, opacity: 0, ease: 'power2.out', duration: 0.12 }, 0.92);
+        /* la P se arma mientras la sección sube y la palabra ya está, apagada: al fijarse nunca hay pantalla negra */
+        gsap.fromTo('.pvk__p', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
+          scrollTrigger: { trigger: '.pvk', start: 'top 70%', end: 'top 8%', scrub: 0.4 } });
+        gsap.timeline({ scrollTrigger: { trigger: '.pvk', start: 'top top', end: '+=140%', scrub: 0.6, pin: '.pvk__pin', anticipatePin: 1 } })
+          .fromTo('.pvk__arrow', { x: 240, rotation: 180, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, ease: 'power2.inOut', duration: 0.42 }, 0)
+          .fromTo('.pvk__pivo', { opacity: 0.16 }, { opacity: 1, ease: 'none', duration: 0.14 }, 0.3)
+          .fromTo('.pvk__t', { opacity: 0.16 }, { opacity: 1, ease: 'none', duration: 0.12 }, 0.38)
+          .fromTo('.pvk__ek', { opacity: 0.16 }, { opacity: 1, ease: 'none', duration: 0.14 }, 0.44)
+          .from('.pvk__def--pivot', { y: 40, opacity: 0, ease: 'power2.out', duration: 0.16 }, 0.54)
+          .from('.pvk__def--tek', { y: 40, opacity: 0, ease: 'power2.out', duration: 0.16 }, 0.62)
+          .from('.pvk__why', { y: 34, opacity: 0, ease: 'power2.out', duration: 0.14 }, 0.72)
+          .from('.pvk__logo', { y: 30, opacity: 0, ease: 'power2.out', duration: 0.12 }, 0.82);
       } else {
         gsap.fromTo('.pvk__p', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power3.out', scrollTrigger: once('.pvk__iso') });
         gsap.fromTo('.pvk__arrow', { x: 110, rotation: 180, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: 1.1, delay: 0.35, ease: 'back.out(1.4)', scrollTrigger: once('.pvk__iso') });
@@ -691,19 +748,27 @@
       gsap.delayedCall(0.35, function () { skew(0); });
     } });
 
-    /* 4. MAPA: tarjetas que se arman desde posiciones dispersas */
-    if (desk) {
-      gsap.from('.skill', {
-        x: function () { return gsap.utils.random(-620, 620); },
-        y: function () { return gsap.utils.random(120, 620); },
-        rotation: function () { return gsap.utils.random(-38, 38); },
-        scale: 0.55, opacity: 0, ease: 'power2.out', stagger: { each: 0.035, from: 'random' },
-        scrollTrigger: { trigger: '.skills-grid', start: 'top 100%', end: 'top 22%', scrub: 0.8 }
-      });
-    } else {
-      $$('.skill').forEach(function (el, n) {
-        gsap.from(el, { x: n % 2 ? 60 : -60, rotation: n % 2 ? 5 : -5, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: once(el, 'top 92%') });
-      });
+    /* 4. MAPA: las tarjetas entran en orden, renglón por renglón */
+    if (desk) gsap.from('.skill', { y: 44, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.045, scrollTrigger: once('.skills-grid', 'top 84%') });
+    else $$('.skill').forEach(function (el) { gsap.from(el, { y: 26, opacity: 0, duration: 0.6, ease: 'power3.out', scrollTrigger: once(el, 'top 94%') }); });
+
+    /* LUZ EN LAS FICHAS: el borde se ilumina donde está el cursor (sólo con mouse) */
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var luz = null, luzRaf = 0;
+      var onLuz = function (ev) {
+        luz = ev;
+        if (luzRaf) return;
+        luzRaf = requestAnimationFrame(function () {
+          luzRaf = 0;
+          var c = luz.target.closest ? luz.target.closest('.skill, .repo, .busca__fin') : null;
+          if (!c) return;
+          var q = c.getBoundingClientRect();
+          c.style.setProperty('--lx', (luz.clientX - q.left).toFixed(0) + 'px');
+          c.style.setProperty('--ly', (luz.clientY - q.top).toFixed(0) + 'px');
+        });
+      };
+      document.addEventListener('pointermove', onLuz, { passive: true });
+      undo.push(function () { document.removeEventListener('pointermove', onLuz); });
     }
 
     /* DESTACADOS: los cuatro carteles suben y se acomodan uno tras otro (en celular van en carrusel, sin entrada) */

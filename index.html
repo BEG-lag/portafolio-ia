@@ -162,6 +162,9 @@
 <div class="idx" id="indice" hidden>
   <div class="idx__box" role="dialog" aria-modal="true" aria-labelledby="idx-h" data-lenis-prevent>
     <div class="idx__head"><p class="idx__h" id="idx-h">Índice del portafolio</p><button class="idx__close" type="button">Cerrar</button></div>
+    <div class="idx__buscar"><input id="idx-q" type="search" placeholder="Busca una sección o un repositorio" aria-label="Busca una sección o un repositorio" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><kbd aria-hidden="true">⌘ K</kbd></div>
+    <p class="idx__nada" role="status" hidden></p>
+    <ol class="idx__list idx__res" hidden></ol>
     <ol class="idx__list">
       <li><a href="#yo"><span></span>Este soy yo</a></li>
       <li><a href="#formacion"><span></span>Formación y comunidad</a></li>
@@ -581,6 +584,23 @@
       </ol>
     </div>
   </div>
+  <div class="wrap">
+    <div class="busca" id="busca" data-src="datos/busqueda.json" hidden>
+      <div class="busca__head">
+        <h3>Mira cómo busca.</h3>
+        <p>Elige una consulta. El buscador arma dos listas, una por palabras y otra por significado, y las fusiona en un solo resultado.</p>
+      </div>
+      <div class="busca__qs" role="group" aria-label="Consultas de ejemplo"></div>
+      <p class="busca__nota" aria-live="polite"></p>
+      <div class="busca__grid">
+        <svg class="busca__trazos" aria-hidden="true" focusable="false"></svg>
+        <div class="busca__col busca__col--lex"><p class="busca__k">Por palabras</p><ol></ol></div>
+        <div class="busca__col busca__col--fin"><p class="busca__k">Resultado</p><ol></ol></div>
+        <div class="busca__col busca__col--vec"><p class="busca__k">Por significado</p><ol></ol></div>
+      </div>
+      <p class="busca__pie">Resultados reales del motor, guardados el 22 de diciembre de 2026. Es una muestra, no una búsqueda en vivo. LSE: Ley del Sector Eléctrico; RLSE: su reglamento; LIE: Ley de la Industria Eléctrica, abrogada; DACG: disposiciones administrativas de carácter general. <a href="https://beg-lag.github.io/ley-energia-mx/" rel="noopener">Haz tu propia búsqueda en el sitio</a></p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ SUPPLYSENSE ============ -->
@@ -952,6 +972,7 @@
 <script src="vendor/SplitText-3.13.0.min.js" defer></script>
 <script src="vendor/ScrambleTextPlugin-3.13.0.min.js" defer></script>
 <script src="vendor/lenis-1.1.13.min.js" defer></script>
+<script src="js/busca.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

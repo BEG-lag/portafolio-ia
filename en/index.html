@@ -160,6 +160,9 @@
 <div class="idx" id="indice" hidden>
   <div class="idx__box" role="dialog" aria-modal="true" aria-labelledby="idx-h" data-lenis-prevent>
     <div class="idx__head"><p class="idx__h" id="idx-h">Portfolio index</p><button class="idx__close" type="button">Close</button></div>
+    <div class="idx__buscar"><input id="idx-q" type="search" placeholder="Find a section or a repository" aria-label="Find a section or a repository" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><kbd aria-hidden="true">⌘ K</kbd></div>
+    <p class="idx__nada" role="status" hidden></p>
+    <ol class="idx__list idx__res" hidden></ol>
     <ol class="idx__list">
       <li><a href="#yo"><span></span>This is me</a></li>
       <li><a href="#formacion"><span></span>Learning and community</a></li>
@@ -579,6 +582,23 @@
       </ol>
     </div>
   </div>
+  <div class="wrap">
+    <div class="busca" id="busca" data-src="/datos/busqueda.json" hidden>
+      <div class="busca__head">
+        <h3>Watch it search.</h3>
+        <p>Pick a query. The engine builds two lists, one by words and one by meaning, and merges them into a single result.</p>
+      </div>
+      <div class="busca__qs" role="group" aria-label="Sample queries"></div>
+      <p class="busca__nota" aria-live="polite"></p>
+      <div class="busca__grid">
+        <svg class="busca__trazos" aria-hidden="true" focusable="false"></svg>
+        <div class="busca__col busca__col--lex"><p class="busca__k">By words</p><ol></ol></div>
+        <div class="busca__col busca__col--fin"><p class="busca__k">Result</p><ol></ol></div>
+        <div class="busca__col busca__col--vec"><p class="busca__k">By meaning</p><ol></ol></div>
+      </div>
+      <p class="busca__pie">Real results from the engine, saved on December 22, 2026. The queries are in Spanish, like the law. This is a sample, not a live search. LSE: Electricity Sector Law; RLSE: its regulations; LIE: Electricity Industry Law, repealed; DACG: general administrative provisions. <a href="https://beg-lag.github.io/ley-energia-mx/" rel="noopener">Run your own search on the site</a></p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ SUPPLYSENSE ============ -->
@@ -950,6 +970,7 @@
 <script src="/vendor/SplitText-3.13.0.min.js" defer></script>
 <script src="/vendor/ScrambleTextPlugin-3.13.0.min.js" defer></script>
 <script src="/vendor/lenis-1.1.13.min.js" defer></script>
+<script src="/js/busca.js" defer></script>
 <script src="/js/main.js" defer></script>
 </body>
 </html>
