@@ -1031,11 +1031,15 @@
     window.addEventListener('resize', posicion);
     document.addEventListener('pivotek:cookies', function () { setTimeout(posicion, 0); });
 
-    setTimeout(function () {
-      if (cerrado || window.scrollY > 80) return;
+    function mostrar() {
+      if (cerrado || caja.parentNode || window.scrollY > 80) return;
       posicion(); // antes de insertarla, para que no se deslice desde abajo
       document.body.appendChild(caja);
       requestAnimationFrame(function () { requestAnimationFrame(function () { caja.classList.add('is-on'); }); });
-    }, 1600);
+    }
+    /* en la primera visita espera a que se elija sobre las cookies: dos avisos juntos tapaban la portada */
+    var cookies = window.pivotekCookies;
+    if (cookies && !cookies.decision()) document.addEventListener('pivotek:cookies', function () { setTimeout(mostrar, 700); }, { once: true });
+    else setTimeout(mostrar, 1600);
   })();
 })();
